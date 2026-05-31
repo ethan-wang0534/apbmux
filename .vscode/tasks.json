@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "APB Mux: build simulation",
+            "type": "shell",
+            "command": "iverilog",
+            "args": [
+                "-g2005-sv",
+                "-o",
+                "tb_apb_mux.vvp",
+                "apb_mux.v",
+                "tb_apb_mux.v"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "APB Mux: run simulation",
+            "type": "shell",
+            "command": "vvp",
+            "args": [
+                "tb_apb_mux.vvp"
+            ],
+            "dependsOn": [
+                "APB Mux: build simulation"
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "APB Mux: open waveform",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "start",
+                "",
+                "tb_apb_mux.vcd"
+            ],
+            "dependsOn": [
+                "APB Mux: run simulation"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

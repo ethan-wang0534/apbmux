@@ -1,0 +1,4 @@
+*.vcd
+*.vvp
+
+tb_apb_mux_codex.v
